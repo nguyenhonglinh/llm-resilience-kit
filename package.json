@@ -1,0 +1,51 @@
+{
+  "name": "llm-resilience-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript resilience layer for production LLM calls: retry with jitter, circuit breaker, multi-model fallback, and latency telemetry.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "author": "Linh Hong Nguyen <nguyenhonglinh.hus@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nguyenhonglinh/llm-resilience-kit.git"
+  },
+  "keywords": [
+    "llm",
+    "ai",
+    "resilience",
+    "circuit-breaker",
+    "retry",
+    "fallback",
+    "typescript",
+    "telemetry"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
