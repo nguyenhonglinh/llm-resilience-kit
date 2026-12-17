@@ -2,6 +2,7 @@
 
 **Zero-dependency TypeScript resilience layer for production LLM calls: jittered retries, per-provider circuit breakers, multi-model fallback, and latency telemetry.**
 
+[![CI](https://github.com/nguyenhonglinh/llm-resilience-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyenhonglinh/llm-resilience-kit/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-2ea44f?style=flat-square)
 ![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white)
@@ -144,6 +145,7 @@ npm install
 npm run typecheck
 npm test
 npm run build
+npm run example
 ```
 
 ---

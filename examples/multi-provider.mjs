@@ -2,31 +2,24 @@ import {
   MetricsCollector,
   ResilientLLMRouter,
   parseStructuredOutput,
-  type SafeParseValidator,
-} from '../src/index.js';
+} from '../dist/index.js';
 
-interface SentimentResponse {
-  sentiment: 'positive' | 'neutral' | 'negative';
-  confidence: number;
-}
-
-const sentimentValidator: SafeParseValidator<SentimentResponse> = {
-  safeParse(input: unknown) {
+const sentimentValidator = {
+  safeParse(input) {
     if (typeof input !== 'object' || input === null) {
       return { success: false, error: { message: 'Expected JSON object' } };
     }
-    const obj = input as Record<string, unknown>;
     if (
-      (obj['sentiment'] === 'positive' ||
-        obj['sentiment'] === 'neutral' ||
-        obj['sentiment'] === 'negative') &&
-      typeof obj['confidence'] === 'number'
+      (input.sentiment === 'positive' ||
+        input.sentiment === 'neutral' ||
+        input.sentiment === 'negative') &&
+      typeof input.confidence === 'number'
     ) {
       return {
         success: true,
         data: {
-          sentiment: obj['sentiment'],
-          confidence: obj['confidence'],
+          sentiment: input.sentiment,
+          confidence: input.confidence,
         },
       };
     }
@@ -39,10 +32,10 @@ const sentimentValidator: SafeParseValidator<SentimentResponse> = {
   },
 };
 
-async function main(): Promise<void> {
+async function main() {
   const metrics = new MetricsCollector();
 
-  const router = new ResilientLLMRouter<string, SentimentResponse>({
+  const router = new ResilientLLMRouter({
     defaultTimeoutMs: 2_000,
     defaultRetry: { maxAttempts: 2, baseDelayMs: 20, maxDelayMs: 100, jitter: 'equal' },
     defaultCircuitBreaker: { failureThreshold: 2, resetTimeoutMs: 5_000 },

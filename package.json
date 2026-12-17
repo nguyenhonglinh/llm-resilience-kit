@@ -40,6 +40,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "preexample": "npm run build",
+    "example": "node examples/multi-provider.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "dependencies": {},
